@@ -1,0 +1,55 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: daoos_finscan_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-daoos_finscan}
+      POSTGRES_USER: ${POSTGRES_USER:-daoos_finscan}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+    ports:
+      - "5549:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+    container_name: daoos_finscan_backend
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+    ports:
+      - "9320:8000"
+    volumes:
+      - ./uploads:/app/uploads
+      - ./frontend/dist:/app/frontend_dist:ro
+
+  bot:
+    build:
+      context: ./bot
+    container_name: daoos_finscan_bot
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      - backend
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: daoos_finscan_frontend
+    restart: unless-stopped
+    env_file:
+      - .env
+    depends_on:
+      - backend
+    ports:
+      - "9321:3000"
+
+volumes:
+  postgres_data:

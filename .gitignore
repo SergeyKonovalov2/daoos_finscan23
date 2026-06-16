@@ -1,0 +1,35 @@
+# Secrets
+.env
+.env.local
+.env.*.local
+.secrets/
+
+# Runtime data
+uploads/
+logs/
+runtime/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+npm-debug.log*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local database / temp
+*.sqlite3
+*.db
+tmp/

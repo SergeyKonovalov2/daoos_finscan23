@@ -1,0 +1,48 @@
+workflows:
+  daoos_finscan_web:
+    name: DAOOS FinScan Web Build
+    max_build_duration: 30
+    environment:
+      node: 22.14.0
+    cache:
+      cache_paths:
+        - ~/.npm
+    scripts:
+      - name: Install frontend dependencies
+        script: |
+          cd frontend
+          npm ci
+      - name: Build frontend bundle
+        script: |
+          cd frontend
+          npm run build
+      - name: Smoke check bundle
+        script: |
+          test -f frontend/dist/index.html
+          test -d frontend/dist/assets
+    artifacts:
+      - frontend/dist/**
+
+# Recommended next workflow after adding a real Android shell:
+#
+#  daoos_finscan_android:
+#    name: DAOOS FinScan Android
+#    max_build_duration: 60
+#    environment:
+#      node: 22.14.0
+#      java: 17
+#    scripts:
+#      - name: Prepare web bundle
+#        script: |
+#          cd frontend
+#          npm ci
+#          npm run build
+#      - name: Sync Capacitor Android project
+#        script: |
+#          npx cap sync android
+#      - name: Build release APK
+#        script: |
+#          cd android
+#          ./gradlew assembleRelease
+#    artifacts:
+#      - android/app/build/outputs/**/*.apk

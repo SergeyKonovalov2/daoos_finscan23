@@ -1,0 +1,15 @@
+{
+  "project_id": "prj_daoos_finscan_mvp",
+  "slug": "daoos_finscan",
+  "owner_telegram_id": null,
+  "status": "active",
+  "public": true,
+  "domains": [],
+  "agent_binding": {
+    "agent_id": null,
+    "node_id": null
+  },
+  "runtime": {
+    "http_target": "http://127.0.0.1:9320"
+  }
+}
