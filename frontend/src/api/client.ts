@@ -1,12 +1,4 @@
-const isAndroidEmulator =
-  window.location.origin.includes("capacitor") ||
-  window.location.origin.includes("file://") ||
-  (window.location.hostname === "localhost" && (!window.location.port || window.location.port === ""));
-
-const API_BASE = isAndroidEmulator
-  ? "http://localhost:9320"
-  : (import.meta.env.VITE_BACKEND_URL as string | undefined)?.replace(/\/$/, "") ??
-    new URL(".", window.location.href).toString().replace(/\/$/, "");
+const API_BASE = "https://finscan-backend23.onrender.com";
 
 type NumberLike = number | string | null;
 
